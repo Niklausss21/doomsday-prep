@@ -7,75 +7,91 @@
   <title>Spoiler Alert</title>
   <style>
     * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
     body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;
+      min-height: 100svh;
       background: #061b16;
       color: #f2f2ed;
       font-family: Arial, Helvetica, sans-serif;
       text-align: center;
     }
-    main { width: min(100%, 560px); }
+    .screen {
+      min-height: 100svh;
+      width: 100%;
+      padding: 28px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .intro {
+      width: min(100%, 520px);
+      transform: translateY(-3vh);
+    }
     .eyebrow {
-      margin: 0 0 24px;
+      margin: 0 0 22px;
       color: #b8c9bd;
       font-size: 12px;
       letter-spacing: 4px;
     }
     h1 {
-      margin: 0 0 14px;
-      font-size: clamp(27px, 6vw, 40px);
+      max-width: 500px;
+      margin: 0 auto 18px;
+      font-size: clamp(27px, 6.2vw, 36px);
+      line-height: 1.2;
       font-weight: 500;
-      letter-spacing: 1px;
-    }
-    p {
-      margin: 0 0 30px;
-      color: #c5cec8;
-      font-size: 16px;
-      line-height: 1.5;
+      letter-spacing: .2px;
     }
     button {
+      margin-top: 12px;
       border: 1px solid #8ca895;
       border-radius: 3px;
-      padding: 14px 34px;
+      padding: 15px 38px;
       background: #173d30;
       color: #fff;
       font-size: 13px;
       letter-spacing: 3px;
       cursor: pointer;
     }
+    button:focus-visible { outline: 2px solid #d7e6db; outline-offset: 4px; }
     button:hover { background: #20523f; }
-    #reveal { display: none; margin-top: 30px; }
-    #reveal img {
+    .reveal-screen { display: none; padding: 18px 14px; }
+    .reveal-screen img {
       display: block;
-      width: 100%;
+      width: min(100%, 760px);
+      max-height: calc(100svh - 36px);
       height: auto;
-      max-height: 70vh;
       object-fit: contain;
-      border-radius: 4px;
+      margin: auto;
+      border-radius: 2px;
     }
-    #reveal.show { display: block; }
+    body.revealed .intro-screen { display: none; }
+    body.revealed .reveal-screen { display: flex; }
+    @media (max-height: 600px) {
+      .screen { padding-top: 16px; padding-bottom: 16px; }
+      .intro { transform: none; }
+      .eyebrow { margin-bottom: 14px; }
+      h1 { margin-bottom: 10px; }
+      button { margin-top: 6px; }
+    }
   </style>
 </head>
 <body>
   <main>
-    <div class="eyebrow">SPOILER ALERT</div>
-    <h1>Click to reveal who Dr. Doom is</h1>
-    <p>Are you ready?</p>
-    <button id="revealButton" type="button">REVEAL</button>
-
-    <div id="reveal" aria-live="polite">
-      <img src="doom-cat.jpg" alt="The identity of Dr. Doom">
-    </div>
+    <section class="screen intro-screen" aria-label="Spoiler warning">
+      <div class="intro">
+        <div class="eyebrow">SPOILER ALERT</div>
+        <h1>Click to reveal who Dr. Doom is</h1>
+        <button id="revealButton" type="button">REVEAL</button>
+      </div>
+    </section>
+    <section class="screen reveal-screen" aria-label="The reveal" aria-live="polite">
+      <img src="doom-cat.jpg" alt="Doctor Doom: the cat behind the mask">
+    </section>
   </main>
-
   <script>
-    document.getElementById("revealButton").addEventListener("click", function () {
-      document.getElementById("reveal").classList.add("show");
-      this.style.display = "none";
+    document.getElementById('revealButton').addEventListener('click', function () {
+      document.body.classList.add('revealed');
+      window.scrollTo(0, 0);
     });
   </script>
 </body>

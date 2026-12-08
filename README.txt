@@ -1,12 +1,11 @@
-Doom Reveal Page
+DOOM REVEAL PAGE
 
 Files:
-- reveal.html: the hidden spoiler reveal page
-- doom-cat.jpg: the exact Doctor Doom cat image
+- reveal.html: spoiler landing page and reveal screen
+- doom-cat.jpg: your Doctor Doom cat image
 
-Upload both files to the root of your GitHub repository and deploy with Vercel.
-The page expects the image file to be named doom-cat.jpg and stored beside reveal.html.
-After deployment, the page URL will be:
+Upload BOTH files to the root of your GitHub repository (same folder as index.html).
+Vercel should redeploy automatically.
+
+The QR code should point to:
 https://doomsday-prep-zeta.vercel.app/reveal.html
-
-Set the QR code destination to that URL after deployment.
